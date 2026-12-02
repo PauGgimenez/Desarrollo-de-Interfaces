@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso de entrada no válida</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .error { color: #a41220; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Aviso de entrada no válida</h1>
+  <button id="simular" type="button">Simular error</button>
+  <div id="aviso" hidden>
+    <p class="error">Entrada no válida</p>
+    <button id="cerrar" type="button">Cerrar aviso</button>
+  </div>
+
+  <script>
+    const aviso = document.querySelector("#aviso");
+    const botonSimular = document.querySelector("#simular");
+    const botonCerrar = document.querySelector("#cerrar");
+
+    function mostrarAviso() {
+      // Mostramos el bloque entero, incluido su botón de cierre.
+      aviso.hidden = false;
+    }
+
+    function cerrarAviso() {
+      // Al ocultar el bloque, devolvemos el foco al botón que lo abre.
+      aviso.hidden = true;
+      botonSimular.focus();
+    }
+
+    botonSimular.addEventListener("click", mostrarAviso);
+    botonCerrar.addEventListener("click", cerrarAviso);
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcador de una partida</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Marcador de una partida</h1>
+  <p id="estado" role="status">Partida pendiente</p>
+  <button id="empezar" type="button">Empezar</button>
+
+  <script>
+    const estado = document.querySelector("#estado");
+    const boton = document.querySelector("#empezar");
+
+    function empezarPartida() {
+      // El clic actualiza el texto del párrafo.
+      estado.textContent = "Partida en curso";
+    }
+
+    boton.addEventListener("click", empezarPartida);
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saludo de bienvenida</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Saludo de bienvenida</h1>
+  <button id="saludar" type="button">Saludar</button>
+
+  <script>
+    const boton = document.querySelector("#saludar");
+
+    function saludar() {
+      // El navegador abre una ventana de aviso.
+      alert("¡Hola!");
+    }
+
+    boton.addEventListener("click", saludar);
+  </script>
+</body>
+</html>

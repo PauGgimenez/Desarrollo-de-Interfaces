@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingredientes del día</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Ingredientes del día</h1>
+  <ul id="ingredientes">
+    <li>Tomate</li>
+    <li>Pan</li>
+    <li>Aceite</li>
+  </ul>
+  <button id="ocultar" type="button">Ocultar</button>
+
+  <script>
+    const lista = document.querySelector("#ingredientes");
+    const boton = document.querySelector("#ocultar");
+
+    function ocultarIngredientes() {
+      // Ocultamos la lista. El botón está fuera de ella y sigue visible.
+      lista.hidden = true;
+    }
+
+    boton.addEventListener("click", ocultarIngredientes);
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!-- 7. Cambiar el cartel de una película
+Crea una imagen y un botón «Ver otro cartel». Al pulsarlo, cambia la
+imagen asignando otra ruta a su propiedad src. Usa dos imágenes que ya
+tengas y guárdalas junto al HTML. Comprueba que se ve la primera al cargar
+y la segunda al pulsar el botón. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cartel de pelicula</title>
+  </head>
+
+  <body>
+    <button id="boton">Ver otro cartel</button>
+    <img id="cartel" src="../img/cartel-1.png" alt="cartel" />
+    <script>
+      const boton = document.getElementById("boton");
+      const imagen = document.querySelector("img");
+      let esCartel1 = true;
+
+      boton.addEventListener("click", () => {
+        imagen.setAttribute("src", esCartel1 ? "../img/cartel-2.png" : "../img/cartel-1.png"); 
+        esCartel1 = !esCartel1;
+        });
+    </script>
+  </body>
+</html>

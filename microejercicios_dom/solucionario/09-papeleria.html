@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escaparate de una papelería</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .ficha { border: 2px solid #bbb; padding: 8px; }
+    .destacada { border-color: #245ea8; }
+  </style>
+</head>
+<body>
+  <h1>Escaparate de una papelería</h1>
+  <p id="ficha" class="ficha">Cuaderno cuadriculado · 3 €</p>
+  <button id="destacar" type="button">Destacar</button>
+  <button id="quitar" type="button">Quitar destacado</button>
+
+  <script>
+    const ficha = document.querySelector("#ficha");
+    const botonDestacar = document.querySelector("#destacar");
+    const botonQuitar = document.querySelector("#quitar");
+
+    function destacarFicha() {
+      // Aplicamos la clase a la ficha, que es el elemento cuyo borde cambia.
+      ficha.classList.add("destacada");
+    }
+
+    function quitarDestacado() {
+      // Quitamos la clase y la ficha recupera su borde inicial.
+      ficha.classList.remove("destacada");
+    }
+
+    botonDestacar.addEventListener("click", destacarFicha);
+    botonQuitar.addEventListener("click", quitarDestacado);
+  </script>
+</body>
+</html>

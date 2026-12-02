@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensaje de recepción</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .abierta { color: #136c34; }
+    .cerrada { color: #535a63; }
+  </style>
+</head>
+<body>
+  <h1>Mensaje de recepción</h1>
+  <p id="mensaje" role="status">Horario sin confirmar</p>
+  <button id="abrir" type="button">Abierto</button>
+  <button id="cerrar" type="button">Cerrado</button>
+
+  <script>
+    const mensaje = document.querySelector("#mensaje");
+    const botonAbrir = document.querySelector("#abrir");
+    const botonCerrar = document.querySelector("#cerrar");
+
+    function mostrarAbierta() {
+      // Cambiamos el texto y dejamos solo la clase verde.
+      mensaje.textContent = "Recepción abierta";
+      mensaje.classList.remove("cerrada");
+      mensaje.classList.add("abierta");
+    }
+
+    function mostrarCerrada() {
+      // Cambiamos el texto y dejamos solo la clase gris.
+      mensaje.textContent = "Recepción cerrada";
+      mensaje.classList.remove("abierta");
+      mensaje.classList.add("cerrada");
+    }
+
+    botonAbrir.addEventListener("click", mostrarAbierta);
+    botonCerrar.addEventListener("click", mostrarCerrada);
+  </script>
+</body>
+</html>

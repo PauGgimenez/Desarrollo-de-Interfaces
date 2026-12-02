@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cambiar el cartel de una película</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Cambiar el cartel de una película</h1>
+  <p><img id="cartel" src="cartel-1.png" alt="Cartel de La isla perdida" width="240" height="320"></p>
+  <button id="cambiar" type="button">Ver otro cartel</button>
+
+  <script>
+    const cartel = document.querySelector("#cartel");
+    const boton = document.querySelector("#cambiar");
+
+    function cambiarCartel() {
+      // La segunda imagen está junto al HTML. Actualizamos también su descripción.
+      cartel.src = "cartel-2.png";
+      cartel.alt = "Cartel de Noche en Marte";
+    }
+
+    boton.addEventListener("click", cambiarCartel);
+  </script>
+</body>
+</html>

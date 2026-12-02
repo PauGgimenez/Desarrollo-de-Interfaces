@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nota destacada de una exposición</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .destacada { border: 2px solid #245ea8; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Nota destacada de una exposición</h1>
+  <p id="nota">La exposición abre a las diez.</p>
+
+  <script>
+    const nota = document.querySelector("#nota");
+
+    // La clase del CSS añade el borde a la nota al cargar.
+    nota.classList.add("destacada");
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+10 MICROEJERCICIOS DE DOM Y EVENTOS
+
+Crea un archivo HTML por ejercicio. Puedes llamarlos 01-portada.html,
+02-nota.html y así sucesivamente. Escribe el JavaScript en una etiqueta
+<script> justo antes de </body>. El navegador habrá leído ya los elementos
+que vas a buscar. Si necesitas CSS, escríbelo en <style> dentro de <head>.
+
+Antes de empezar
+- document.querySelector("#aviso") busca el elemento con id="aviso".
+- Si el cambio ocurre al cargar, pon la instrucción después de seleccionar
+  el elemento. Si depende de un clic, ponla dentro de una función.
+- addEventListener recibe el nombre del evento y la función que debe
+  ejecutar. Escribe el nombre de la función sin paréntesis.
+
+
+
+
+1. Portada de una revista
+Crea un título que diga «Portada provisional». Al cargar, JavaScript
+debe cambiarlo por «Revista del barrio». Usa textContent.
+
+2. Nota destacada de una exposición
+Escribe una nota visible y define en <style> una clase que le añada un
+borde. Al cargar, JavaScript debe añadirle esa clase con classList.add.
+
+3. Saludo de bienvenida
+Crea un botón «Saludar». Cuando lo pulses, muestra una ventana de aviso
+con el mensaje «¡Hola!». Para abrirla, usa alert("¡Hola!") dentro de la
+función del clic. Comprueba que se puede cerrar y volver a abrir.
+
+4. Ingredientes del día
+Crea una lista de ingredientes visible y un botón «Ocultar». Al pulsar
+el botón, la lista debe desaparecer con hidden. El botón sigue visible.
+
+5. Marcador de una partida
+Crea un párrafo que diga «Partida pendiente» y un botón «Empezar».
+Al pulsarlo, cambia el párrafo a «Partida en curso» con textContent.
+
+6. Modo nocturno en una página de lectura
+Crea un botón «Modo nocturno» y un párrafo. Define una clase CSS con
+fondo oscuro y texto claro. Al pulsar el botón, aplica la clase al body.
+Puedes seleccionar el body con document.querySelector("body").
+
+7. Cambiar el cartel de una película
+Crea una imagen y un botón «Ver otro cartel». Al pulsarlo, cambia la
+imagen asignando otra ruta a su propiedad src. Usa dos imágenes que ya
+tengas y guárdalas junto al HTML. Comprueba que se ve la primera al cargar
+y la segunda al pulsar el botón.
+
+8. Aviso de entrada no válida
+Crea un botón «Simular error», un aviso rojo con el texto «Entrada no
+válida» y otro botón «Cerrar aviso». Los dos últimos pueden estar
+dentro de un mismo bloque oculto. Al simular el error, muestra ese bloque.
+Al cerrar, vuelve a ocultarlo. Prueba abrirlo otra vez.
+
+9. Escaparate de una papelería
+Crea una ficha de producto visible con dos botones aparte: «Destacar»
+y «Quitar destacado». El primero debe añadir una clase que cambie el borde
+de la ficha y el segundo debe quitarla. Prueba los dos botones en orden.
+
+10. Mensaje de recepción
+Crea los botones «Abierto» y «Cerrado» y un párrafo que al cargar diga
+«Horario sin confirmar». Cada botón cambia el mensaje y aplica su propia
+clase al párrafo: verde para «Recepción abierta» y gris para «Recepción
+cerrada». Quita la clase anterior en cada clic. Prueba alternar entre ambos.

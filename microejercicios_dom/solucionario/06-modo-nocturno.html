@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modo nocturno en una página de lectura</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .nocturno { background-color: #182332; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Modo nocturno en una página de lectura</h1>
+  <p>La biblioteca abre de lunes a viernes.</p>
+  <button id="modo-nocturno" type="button">Modo nocturno</button>
+
+  <script>
+    const pagina = document.querySelector("body");
+    const boton = document.querySelector("#modo-nocturno");
+
+    function activarModoNocturno() {
+      // El CSS cambia el fondo y el texto cuando el body tiene esta clase.
+      pagina.classList.add("nocturno");
+    }
+
+    boton.addEventListener("click", activarModoNocturno);
+  </script>
+</body>
+</html>
