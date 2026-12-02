@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Precio del billete</title>
+  <style>
+    body { font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <button id="ver-precio" type="button">Ver precio</button>
+  <p id="precio" hidden>El billete cuesta 3 €.</p>
+
+  <script>
+    const boton = document.querySelector("#ver-precio");
+    const precio = document.querySelector("#precio");
+
+    function mostrarPrecio() {
+      precio.hidden = false;
+    }
+
+    boton.addEventListener("click", mostrarPrecio);
+  </script>
+</body>
+</html>

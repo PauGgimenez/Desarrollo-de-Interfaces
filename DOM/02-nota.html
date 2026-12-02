@@ -1,0 +1,28 @@
+<!-- 2. Nota destacada de una exposición
+Escribe una nota visible y define en <style> una clase que le añada un
+borde. Al cargar, JavaScript debe añadirle esa clase con classList.add.-->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nota destacada de una exposición</title>
+     <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .borde{
+        border: 5px solid red;
+    }
+
+  </style>
+  </head>
+  <body>
+    <h1 class="" id="nota">Hola</h1>
+    <script>
+        const nota = document.getElementById("nota")
+        // const nota = document.querySelector("#nota")
+
+        nota.classList.add("borde")
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!-- 5. Marcador de una partida
+Crea un párrafo que diga «Partida pendiente» y un botón «Empezar».
+Al pulsarlo, cambia el párrafo a «Partida en curso» con textContent. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marcador de una partida</title>
+
+  </head>
+  <body>
+    <p id="texto">Partida Pendiente</p>
+    <button id="empezar">EMPEZAR</button>
+    <script>
+        const boton = document.getElementById("empezar")
+        function cambiarTexto() {
+            return texto.textContent = "Partida en curso"
+        }
+        boton.addEventListener("click", () => {
+            cambiarTexto();
+        })
+    </script>
+
+  </body>
+</html>

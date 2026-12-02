@@ -1,0 +1,38 @@
+<!-- 3. Saludo de bienvenida
+Crea un botón «Saludar». Cuando lo pulses, muestra una ventana de aviso
+con el mensaje «¡Hola!». Para abrirla, usa alert("¡Hola!") dentro de la
+función del clic. Comprueba que se puede cerrar y volver a abrir. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saludar</title>
+    <style>
+      html {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        /* 100vh ocupa toda la altura de la ventana; 100% depende de que
+               el elemento padre tenga una altura definida. */
+        height: 100%;
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="boton">Pulsa</button>
+
+    <script>
+      const boton = document.getElementById("boton");
+
+      boton.addEventListener("click", () => {
+        alert("¡Hola!");
+      });
+    </script>
+  </body>
+</html>

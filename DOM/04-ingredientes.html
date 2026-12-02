@@ -1,0 +1,32 @@
+<!-- 4. Ingredientes del día
+Crea una lista de ingredientes visible y un botón «Ocultar». Al pulsar
+el botón, la lista debe desaparecer con hidden. El botón sigue visible.-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de ingredientes</title>
+  </head>
+  <body>
+    <h1>Receta vinagre de sushi</h1>
+    <ul class="listado" !hidden>
+      <li>20ltr vinagre arroz</li>
+      <li>6kgr azucar blanco</li>
+      <li>400gr azucar moreno</li>
+      <li>1kgr y 100grm sal</li>
+    </ul>
+    <button id="boton">OCULTAR</button>
+    <script>
+      const boton = document.getElementById("boton");
+      const lista = document.querySelector(".listado");
+      function ocultar() {
+        lista.hidden = !lista.hidden;
+      }
+      boton.addEventListener("click", () => {
+         ocultar();
+      });
+
+    </script>
+  </body>
+</html>

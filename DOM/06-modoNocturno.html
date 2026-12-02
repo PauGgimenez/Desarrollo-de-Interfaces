@@ -1,0 +1,41 @@
+<!-- 6. Modo nocturno en una página de lectura
+Crea un botón «Modo nocturno» y un párrafo. Define una clase CSS con
+fondo oscuro y texto claro. Al pulsar el botón, aplica la clase al body.
+Puedes seleccionar el body con document.querySelector("body").-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modo nocturno</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 24px;
+      }
+
+      .modoClaro {
+        background-color: white;
+        color: black;
+      }
+
+      .modoOscuro {
+        background-color: black;
+        color: white;
+      }
+    </style>
+  </head>
+  <body class="modoClaro">
+    <button id="boton">Modo Nocturno</button>
+    <p><b>Texto de ejemplo hola buenas tardes</b></p>
+    <script>
+      const boton = document.getElementById("boton");
+      const body = document.querySelector("body");
+
+      boton.addEventListener("click", () => {
+        body.classList.toggle("modoClaro");
+        body.classList.toggle("modoOscuro");
+      });
+    </script>
+  </body>
+</html>
