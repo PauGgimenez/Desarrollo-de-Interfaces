@@ -22,17 +22,26 @@ Al cerrar, vuelve a ocultarlo. Prueba abrirlo otra vez.-->
   <body>
     <button id="mostrar">Simular error</button>
 
-    <div hidden>
+    <div hidden id="bloque">
          <p><b>Entrada no válida</b></p>
         <button id="ocultar">Cerrar aviso</button>   
     </div>
     
 
     <script>
-        const mostrar = document.getElementById("boton")
-        const ocultar = document.getElementById("boton")
+        const mostrar = document.getElementById("mostrar")
+        const ocultar = document.getElementById("ocultar")
 
-        mostrar.
+        const div = document.getElementById("bloque")
+        
+
+        mostrar.addEventListener("click", () => {
+          div.removeAttribute("hidden")
+        })
+
+        ocultar.addEventListener("click", () => {
+          div.setAttribute("hidden", true)
+        })
 
 
     </script>

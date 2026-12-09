@@ -1,0 +1,78 @@
+<!-- 10. Mensaje de recepción
+Crea los botones «Abierto» y «Cerrado» y un párrafo que al cargar diga
+«Horario sin confirmar». Cada botón cambia el mensaje y aplica su propia
+clase al párrafo: verde para «Recepción abierta» y gris para «Recepción
+cerrada». Quita la clase anterior en cada clic. Prueba alternar entre ambos. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mensaje de recepción</title>
+
+    <style>
+      body {
+        background-color: beige;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        min-width: fit-content;
+        margin: auto;
+        height: 100vh;
+        #panel {
+          p {
+            font-size: 50px;
+            background-color: white;
+          }
+          background-color: cadetblue;
+          #botones {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            button {
+              max-width: fit-content;
+              border-radius: 20px;
+              font-size: 20px;
+            }
+          }
+        }
+      }
+      .abierta {
+        color: green;
+      }
+      .cerrada {
+        color: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="panel">
+      <p id="texto">Horario sin confirmar</p>
+      <div id="botones">
+        <button id="abierto">Abierto</button>
+        <button id="cerrado">Cerrado</button>
+      </div>
+    </div>
+
+    <script>
+      const abierto = document.getElementById("abierto");
+      const cerrado = document.getElementById("cerrado");
+
+      const texto = document.getElementById("texto");
+
+      abierto.addEventListener("click", () => {
+        texto.textContent = "Recepción abierta";
+        texto.classList.remove("cerrada");
+        texto.classList.add("abierta");
+      });
+
+      cerrado.addEventListener("click", () => {
+        texto.textContent = "Recepción cerrada";
+        texto.classList.remove("abierta");
+        texto.classList.add("cerrada");
+      });
+    </script>
+  </body>
+</html>
