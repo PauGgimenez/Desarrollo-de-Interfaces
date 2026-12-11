@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estacion Lunar</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <div id="programa">
+        <h1>La estación lunar</h1>
+        <section id="panel-menu">
+          <div id="botones">
+            <button id="explorar" type="button">Explorar</button>
+            <button id="cuaderno" type="button">Cuaderno</button>
+            <button id="salir" type="button">Salir de la estación</button>
+          </div>
+        </section>
+        <section id="panel-explorar" hidden>
+          <form id="formulario1">
+            <div>
+              <label id="pregunta1" for="opcion">¿Qué astro proporciona energía a los paneles?</label>
+              <label id="pregunta2" for="opcion" hidden>¿En qué astro está construida la estación?</label>
+
+              <select id="opcion" name="opcion">
+                <option value="">Elige una respuesta</option>
+                <option value="Sol">Sol</option>
+                <option value="Luna">Luna</option>
+                <option value="Tierra">Tierra</option>
+              </select>
+            </div>
+            <div id="acciones">
+              <button id="comprobar" type="submit">Comprobar</button>
+              
+            </div>
+          </form>
+          <button id="volver-explorar" type="button">Volver al menú</button>
+          <p id="aviso" role="status"></p>
+        </section>
+        <section id="panel-cuaderno" hidden>
+          <h2 id="titulo-cuaderno">Consultar piezas</h2>
+          <p>Piezas recuperadas: <strong id="total">0</strong> de 2</p>
+          <p>Abre la consola con <kbd>F12</kbd> para ver los objetos recuperados</p>
+
+          <button id="volver-cuaderno" type="button">Volver al menú</button>
+        </section>
+      </div>
+      <p id="despedida" hidden>Fin de la misión. Gracias por jugar</p>
+    </main>
+  </body>
+</html>
