@@ -1,0 +1,33 @@
+<!-- Crea un botón «Mostrar mapa» y un panel oculto que contenga el texto
+«La entrada está junto al puente» y un botón «Cerrar mapa». Un
+párrafo con ese texto basta para representar el mapa.
+
+- Al pulsar «Mostrar mapa», debe verse el panel con su texto y su botón.
+- Al pulsar «Cerrar mapa», se oculta el panel completo y el botón
+  «Mostrar mapa» sigue visible.
+- Prueba la secuencia abrir, cerrar y volver a abrir. Al recargar,
+  la página debe volver al estado inicial con el mapa oculto. -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa</title>
+  </head>
+  <body>
+    <div>
+      <p id="panel" hidden>La entrada está junto al puente</p>
+      <button id="mostrar" type="button">Mostrar Mapa</button>
+      <button id="cerrar" type="button">Cerrar mapa</button>
+    </div>
+
+    <script>
+      const panel = document.getElementById("panel");
+      const mostrar = document.getElementById("mostrar");
+      const cerrar = document.getElementById("cerrar");
+
+      mostrar.addEventListener("click", () => (panel.hidden = false));
+      cerrar.addEventListener("click", () => (panel.hidden = true));
+    </script>
+  </body>
+</html>
