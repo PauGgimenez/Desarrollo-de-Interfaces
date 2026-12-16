@@ -13,9 +13,9 @@ const cuerpoTabla = document.querySelector("#filas");
 const registros = [
   { id: 1, nombre: "Nube", categoria: "Perro" },
   { id: 3, nombre: "Tiza", categoria: "Gato" },
-  { id: 5, nombre: "Nube", categoria: "Conejo" }
+  { id: 5, nombre: "Nube", categoria: "Conejo" },
 ];
-let idEnEdicion = null;  // Sin una edición activa.
+let idEnEdicion = null; // Sin una edición activa.
 
 function mostrarRegistros(datos) {
   cuerpoTabla.textContent = "";
@@ -53,13 +53,19 @@ function volverAlListado() {
 
 function iniciarEdicion(id) {
   // TODO 1. Localiza la mascota con find comparando el id recibido.
+  const registro = registros.find((registro) => registro.id === id);
   // TODO 2. Recuerda el id en idEnEdicion y copia nombre y categoria
   // en la propiedad value de cada campo.
+  idEnEdicion = id;
+
+  campoNombre.value = registro.nombre;
+  campoCategoria.value = registro.categoria;
   // TODO 3. Llama a mostrarFormulario(). No modifiques el objeto.
+  mostrarFormulario();
 }
 
 botonCancelar.addEventListener("click", volverAlListado);
 mostrarRegistros(registros);
 
 // Aquí todavía no hay guardado. Evitamos que Intro recargue la página.
-formulario.addEventListener("submit", evento => evento.preventDefault());
+formulario.addEventListener("submit", (evento) => evento.preventDefault());

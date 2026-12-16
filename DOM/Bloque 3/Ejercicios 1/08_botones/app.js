@@ -22,9 +22,16 @@ function mostrarRegistros(datos) {
 
     const celdaAcciones = document.createElement("td");
     // TODO 1. Crea un button de tipo button con el texto «Ver extensión».
-    // TODO 2. Al hacer click, usa window.alert con registro.nombre
-    // y registro.categoria (la extensión). Registra un callback por fila.
+    const verExtension = document.createElement("button")
+    verExtension.type = "button"
+    verExtension.textContent = "Ver extensión"
+    // TODO 2. Al hacer click, usa window.alert con registro.nombre, registro.categoria y  (la extensión). Registra un callback por fila.
+    verExtension.addEventListener("click", () => {
+        window.alert(registro.nombre + ": " + registro.categoria)
+    })
+   
     // TODO 3. Añade el botón a celdaAcciones.
+    celdaAcciones.append(verExtension)
 
     fila.append(celdaNombre, celdaCategoria, celdaAcciones);
     cuerpoTabla.append(fila);

@@ -14,9 +14,9 @@ const cuerpoTabla = document.querySelector("#filas");
 const registros = [
   { id: 1, nombre: "El viaje", categoria: "Sala 1" },
   { id: 3, nombre: "Horizonte", categoria: "Sala 2" },
-  { id: 5, nombre: "El viaje", categoria: "Sala 3" }
+  { id: 5, nombre: "El viaje", categoria: "Sala 3" },
 ];
-let idEnEdicion = null;  // Sin una edición activa.
+let idEnEdicion = null; // Sin una edición activa.
 
 function mostrarRegistros(datos) {
   cuerpoTabla.textContent = "";
@@ -54,7 +54,7 @@ function volverAlListado() {
 }
 
 function iniciarEdicion(id) {
-  const registro = registros.find(elemento => elemento.id === id);
+  const registro = registros.find((elemento) => elemento.id === id);
   idEnEdicion = id;
   campoNombre.value = registro.nombre;
   campoCategoria.value = registro.categoria;
@@ -73,8 +73,14 @@ function guardarRegistro(evento) {
   avisoFormulario.textContent = "";
 
   // TODO 1. Recupera con find el objeto cuyo id coincide con idEnEdicion.
+  const registro = registros.find((r) => r.id === idEnEdicion);
+
   // TODO 2. Modifica sus propiedades nombre y categoria.
+  registro.nombre = nombre;
+  registro.categoria = categoria;
   // TODO 3. Vuelve a dibujar los registros y llama a volverAlListado().
+  mostrarRegistros(registros);
+  volverAlListado();
 }
 
 formulario.addEventListener("submit", guardarRegistro);

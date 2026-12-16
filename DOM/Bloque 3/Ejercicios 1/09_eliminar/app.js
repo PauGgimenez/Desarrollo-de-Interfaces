@@ -8,7 +8,7 @@ const estadoListado = document.querySelector("#estado-listado");
 const registros = [
   { id: 1, nombre: "Informe.pdf", categoria: "Láser" },
   { id: 3, nombre: "Cartel.pdf", categoria: "Color" },
-  { id: 5, nombre: "Informe.pdf", categoria: "Plóter" }
+  { id: 5, nombre: "Informe.pdf", categoria: "Plóter" },
 ];
 
 function mostrarRegistros(datos) {
@@ -35,12 +35,20 @@ function mostrarRegistros(datos) {
 function actualizarListado() {
   mostrarRegistros(registros);
   // TODO. Muestra en estadoListado cuántos trabajos quedan.
+  estadoListado.textContent = "Quedan " + registros.length + " trabajos";
 }
 
 function eliminarRegistro(id) {
-  // TODO 1. Localiza la posición con findIndex comparando el id.
+  // TODO 1. Localiza la posición con findIndex comparando el id
   // Si recibes -1, sal de la función. El id no es la posición.
   // TODO 2. Quita un elemento con splice y llama a actualizarListado.
+  const posicion = registros.findIndex((registro) => registro.id === id);
+  if (posicion === -1) {
+    return;
+  }
+  registros.splice(posicion, 1);
+
+  actualizarListado();
 }
 
 actualizarListado();

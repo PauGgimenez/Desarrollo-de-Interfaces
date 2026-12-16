@@ -13,15 +13,15 @@ const registros = [
 
 function mostrarRegistros(datos) {
   for (const registro of datos) {
-    const tr = document.createElement("tr");
+    const fila = document.createElement("tr");
     const tdNombre = document.createElement("td");
     const tdCategoria = document.createElement("td");
 
     tdNombre.textContent = registro.nombre;
     tdCategoria.textContent = registro.categoria;
 
-    tr.append(tdNombre, tdCategoria);
-    cuerpoTabla.append(tr);
+    fila.append(tdNombre, tdCategoria);
+    cuerpoTabla.append(fila);
   }
 }
 
