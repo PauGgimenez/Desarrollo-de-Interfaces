@@ -28,10 +28,15 @@ function mostrarRegistros(datos) {
 
 function actualizarListado() {
   // TODO. Lee buscador.value, usa trim() y toLowerCase().
+  const busqueda = buscador.value.trim().toLowerCase()
   // Aplica filter al array y comprueba con includes si cada nombre
   // en minúsculas contiene el texto. Dibuja solo las coincidencias.
+  const coincidencias = registros.filter(e => e.nombre.toLowerCase().includes(busqueda));
+  mostrarRegistros(coincidencias)
 }
 
 // TODO. Conecta el evento input del buscador a actualizarListado.
+buscador.addEventListener("input", actualizarListado())
+
 // Esta primera llamada deja las cuatro rutas visibles al empezar.
 mostrarRegistros(registros);

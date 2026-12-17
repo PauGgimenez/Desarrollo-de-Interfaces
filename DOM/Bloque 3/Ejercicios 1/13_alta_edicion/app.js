@@ -17,10 +17,10 @@ const cuerpoTabla = document.querySelector("#filas");
 const registros = [
   { id: 1, nombre: "Ilustración", categoria: "Inicial" },
   { id: 3, nombre: "Inglés", categoria: "Medio" },
-  { id: 5, nombre: "Diseño web", categoria: "Avanzado" }
+  { id: 5, nombre: "Diseño web", categoria: "Avanzado" },
 ];
 let siguienteId = 7;
-let idEnEdicion = null;  // Sin una edición activa.
+let idEnEdicion = null; // Sin una edición activa.
 
 function mostrarRegistros(datos) {
   cuerpoTabla.textContent = "";
@@ -59,10 +59,21 @@ function volverAlListado() {
 
 function iniciarAlta() {
   // TODO. Prepara la ficha para un curso nuevo. Adapta el título y el botón.
+  mostrarFormulario();
+  tituloFormulario.textContent = "Nuevo registro";
+  botonGuardar.textContent = "Guardar";
 }
 
 function iniciarEdicion(id) {
   // TODO. Abre esa misma ficha con los datos del curso y recuerda su id.
+  mostrarFormulario();
+  tituloFormulario.textContent = "Editar registro";
+  botonGuardar.textContent = "Confirmar edición";
+
+  const curso = registros.find((curso) => curso.id === id);
+  campoNombre.value = curso.nombre;
+  campoCategoria.value = curso.categoria;
+  idEnEdicion = curso.id;
 }
 
 function guardarRegistro(evento) {
@@ -77,6 +88,23 @@ function guardarRegistro(evento) {
   avisoFormulario.textContent = "";
 
   // TODO. Decide si corresponde crear o modificar. Refleja el cambio en la tabla.
+  if (idEnEdicion === null) {
+    const curso = {
+      id: siguienteId,
+      nombre: nombre,
+      categoria: categoria,
+    };
+    registros.push(curso);
+    siguienteId++;
+  } else {
+    const curso = registros.find((curso) => curso.id === idEnEdicion);
+    curso.nombre = nombre;
+    curso.categoria = categoria;
+  }
+
+  formulario.reset();
+  volverAlListado();
+  mostrarRegistros(registros);
 }
 
 // Al cancelar, volverAlListado ya limpia la ficha y el id en edición.
