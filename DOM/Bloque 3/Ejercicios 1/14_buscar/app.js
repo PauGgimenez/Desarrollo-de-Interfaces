@@ -36,7 +36,7 @@ function actualizarListado() {
 }
 
 // TODO. Conecta el evento input del buscador a actualizarListado.
-buscador.addEventListener("input", actualizarListado())
+buscador.addEventListener("input", actualizarListado)
 
 // Esta primera llamada deja las cuatro rutas visibles al empezar.
 mostrarRegistros(registros);
