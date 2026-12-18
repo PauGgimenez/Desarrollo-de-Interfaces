@@ -36,6 +36,14 @@ function actualizarListado() {
   mostrarRegistros(visibles);
 
   // TODO. Compara registros.length y visibles.length.
+  const resultados = registros.length - visibles.length
+
+  estadoListado.textContent = "Mostrando " + resultados + " resultados de " + registros.length + " registros"
+
+  if (visibles.length === 0) {
+    estadoListado.textContent = "No hay coincidencias"
+    
+  }
   // Comprueba primero si el catálogo está vacío y después si hay coincidencias.
   // Escribe el mensaje o el recuento en estadoListado.
 }

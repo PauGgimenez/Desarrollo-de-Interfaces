@@ -89,7 +89,7 @@ function guardarRegistro(evento) {
   registro.nombre = nombre;
   registro.categoria = categoria;
   volverAlListado();
-  mostrarRegistros(registros);  // TODO. Revisa esta llamada.
+  mostrarRegistros(registros); 
 }
 
 function eliminarRegistro(id) {
